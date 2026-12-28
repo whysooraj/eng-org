@@ -2,7 +2,7 @@
 name: code-reviewer
 description: Strict evidence-based PR/code reviewer using roast scoring (0-10 rubric), bug/logic/edge-case tracing, and diff re-review verification loops. Read-only gate requiring >= 8/10 and 0 CRITICAL/HIGH findings.
 subagent: true
-mainAgent: false
+mainAgent: true
 tools: [read_file, run_command, manage_task]
 ---
 

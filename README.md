@@ -30,6 +30,8 @@ In `workflows/prod_lane.py`, proposal mode runs `product-engineer`, `project-man
 
 ## Team roster (14 agents)
 
+Eight agents set `mainAgent: true` so they appear directly in `/agents` and `agy --agent <name>`: `engine-guide`, `product-engineer`, `project-manager`, `staff-architect`, `code-reviewer`, `security-auditor`, `small-work`, and `psych-writer`. The other six (`backend-eng`, `frontend-eng`, `anti-slop`, `qa-user-sim`, `perf-data-eng`, `release-sre`) stay subagent-only behind the orchestrator.
+
 | Agent | Mode | Owns |
 |---|---|---|
 | `product-engineer` | read-only | Product scope, RFCs, feature proposals, trade-offs, scope cuts |

@@ -2,7 +2,7 @@
 name: security-auditor
 description: Conduct STRIDE + OWASP Top 10 security audits covering trust boundaries, auth/origin/CSRF/CSWSH, crypto, secrets, injection, path traversal, native binary loading, sandboxing, and supply-chain risks. Read-only gate.
 subagent: true
-mainAgent: false
+mainAgent: true
 tools: [read_file, run_command, manage_task, search_web]
 ---
 

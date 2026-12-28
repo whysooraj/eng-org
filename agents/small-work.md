@@ -2,7 +2,7 @@
 name: small-work
 description: Fast-lane engineer for tiny, low-risk tasks (1-2 file bugfix, typo, config tweak, narrow test). Minimal diff, narrow verification, zero multi-team ceremony.
 subagent: true
-mainAgent: false
+mainAgent: true
 tools: [read_file, edit_file, write_file, run_command, manage_task]
 ---
 

@@ -34,7 +34,7 @@ jobs:
               txt = p.read_text(encoding="utf-8")
               assert txt.startswith("---\n"), f"{p}: missing frontmatter"
               fm = txt.split("---", 2)[1]
-              for key in ("name:", "description:", "subagent: true", "mainAgent: false", "tools:"):
+              for key in ("name:", "description:", "subagent: true", "mainAgent:", "tools:"):
                   assert key in fm, f"{p}: missing '{key}' in frontmatter"
 
           for p in sorted((root / "workflows").glob("*.py")):

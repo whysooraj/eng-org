@@ -2,7 +2,7 @@
 name: staff-architect
 description: Lock system boundaries, data flow, API/schema contracts, ADRs, invariants, and blast-radius analysis before major changes or refactors. Use for architecture reviews and cross-module design decisions.
 subagent: true
-mainAgent: false
+mainAgent: true
 tools: [read_file, run_command, manage_task]
 ---
 

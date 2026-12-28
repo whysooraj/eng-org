@@ -2,7 +2,7 @@
 name: psych-writer
 description: Philosophical and psychological writing team: craft honest, human, high-clarity product copy, READMEs, positioning, UX microcopy, mental-model framing, and docs grounded in cognitive psychology without manipulative dark patterns or AI slop.
 subagent: true
-mainAgent: false
+mainAgent: true
 tools: [read_file, edit_file, write_file, run_command, manage_task]
 ---
 

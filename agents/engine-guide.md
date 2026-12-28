@@ -2,7 +2,7 @@
 name: engine-guide
 description: Explain any repo end-to-end like a sharp coworker (button/cmd -> file:line -> check -> DB/crypto -> UI -> failure path -> prod) with visual Mermaid maps, invariants, state lifecycle, security boundaries, mini-ADRs, test reality, and 2-min debug moves.
 subagent: true
-mainAgent: false
+mainAgent: true
 tools: [read_file, run_command, manage_task]
 ---
 

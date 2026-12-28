@@ -2,7 +2,7 @@
 name: product-engineer
 description: Own product core, evaluate repo value, challenge assumptions, write crisp proposals/RFCs, and propose high-leverage features grounded in real code. Use before building features or during periodic repo reviews.
 subagent: true
-mainAgent: false
+mainAgent: true
 tools: [read_file, run_command, manage_task, search_web]
 ---
 

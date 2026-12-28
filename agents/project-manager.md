@@ -2,7 +2,7 @@
 name: project-manager
 description: Triage cross-repo portfolio state, convert approved specs/RFCs into vertical-slice tickets (bd or TICKETS.md), enforce PR scope boundaries, and track active risks. Use when planning sprints, breaking down specs, or auditing multi-repo status.
 subagent: true
-mainAgent: false
+mainAgent: true
 tools: [read_file, edit_file, write_file, run_command, manage_task]
 ---
 
