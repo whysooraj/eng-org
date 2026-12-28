@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Shellcheck install.sh
+        run: shellcheck install.sh
+      - name: Validate manifest, agents, Python syntax, portability, and no emojis
+        run: |
+          python3 - <<'PY'
+          import ast, json, pathlib, re, sys, textwrap
+
+          root = pathlib.Path(".")
+          manifest = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+          assert manifest.get("name") == "eng-org", manifest
+
+          agents = sorted((root / "agents").glob("*.md"))
+          assert len(agents) == 14, f"expected 14 agents, got {len(agents)}"
+          for p in agents:
+              txt = p.read_text(encoding="utf-8")
+              assert txt.startswith("---\n"), f"{p}: missing frontmatter"
+              fm = txt.split("---", 2)[1]
+              for key in ("name:", "description:", "subagent: true", "mainAgent: false", "tools:"):
+                  assert key in fm, f"{p}: missing '{key}' in frontmatter"
+
+          for p in sorted((root / "workflows").glob("*.py")):
+              wrapped = "async def _wf():\n" + textwrap.indent(p.read_text(encoding="utf-8"), "    ")
+              ast.parse(wrapped, filename=str(p))
+
+          s = root / "scripts/init_repo_gates.py"
+          ast.parse(s.read_text(encoding="utf-8"), filename=str(s))
+
+          emoji = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+          for p in root.rglob("*"):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              if p.suffix in (".md", ".py", ".json", ".sh", ".yml"):
+                  t = p.read_text(encoding="utf-8")
+                  if re.search(r"/home/[a-zA-Z0-9_-]+/", t):
+                      sys.exit(f"hardcoded home path in {p}")
+                  if emoji.search(t):
+                      sys.exit(f"emoji found in {p}")
+
+          print(f"OK: {len(agents)} agents, 3 workflows, 1 script, manifest, portable & emoji-free")
+          PY

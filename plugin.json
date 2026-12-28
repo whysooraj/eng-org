@@ -1,0 +1,14 @@
+{
+  "name": "eng-org",
+  "displayName": "Engineering Org",
+  "version": "1.1.0",
+  "author": "whysooraj",
+  "repository": "https://github.com/whysooraj/eng-org",
+  "homepage": "https://github.com/whysooraj/eng-org",
+  "description": "Production software engineering teams and executable SDLC workflows for agy: 14 specialist agents, Fast/Prod/Portfolio run_workflow pipelines, PR template kit, and SPEC v2 engine-guide.",
+  "suggestedPrompts": [
+    "Run org-fast on this small bugfix and verify it.",
+    "Run org-prod in proposal mode before changing this feature.",
+    "Run org-portfolio to check CI, PR templates, and dirty state across all repos."
+  ]
+}
